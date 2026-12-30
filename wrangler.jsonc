@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hcga-portal",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  // Wrangler creates the D1 database and R2 bucket on first deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hcga-portal",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "hcga-portal-photos" }],
+  // Hourly: closes requests nobody confirmed and removes expired sessions.
+  "triggers": { "crons": ["0 * * * *"] },
+  "secrets": { "required": ["PIN_PEPPER"] }
+}
