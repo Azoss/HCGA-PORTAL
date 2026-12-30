@@ -4,16 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prebuild": "bun scripts/get-font.ts",
     "build": "vite build",
     "cf-typegen": "wrangler types",
     "check": "ultracite check",
     "db:local": "wrangler d1 migrations apply DB --local",
     "db:remote": "wrangler d1 migrations apply DB --remote",
     "db:reset": "rm -rf .wrangler/state && bun run db:local && bun --env-file=.dev.vars scripts/seed-demo.ts && wrangler d1 execute DB --local --file seed/local.sql",
-    "deploy": "vite build && wrangler deploy",
+    "deploy": "bun run build && wrangler deploy",
+    "predev": "bun scripts/get-font.ts",
     "dev": "vite dev --port 3000",
     "fix": "ultracite fix",
     "preview": "vite preview --port 3000",
+    "test:e2e": "bun run build && bun --env-file=.dev.vars test ./e2e --timeout 90000",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

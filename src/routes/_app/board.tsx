@@ -75,7 +75,8 @@ function BoardCard({
   return (
     <li>
       <Link
-        className={`board-card${isOverdue(request, now) ? "is-overdue" : ""}`}
+        className="board-card"
+        data-overdue={isOverdue(request, now)}
         draggable
         onDragEnd={onDragEnd}
         onDragStart={(event) => {
@@ -212,9 +213,11 @@ function BoardPage() {
             const accepts =
               dragged && dropAction(viewer, dragged, column.statuses);
             return (
+              // biome-ignore lint/a11y/noNoninteractiveElementInteractions: only a drop target; every move also has a button on the request page
               <section
                 aria-label={column.title}
-                className={`board-column${accepts ? "accepts" : ""}`}
+                className="board-column"
+                data-accepts={Boolean(accepts)}
                 key={column.title}
                 onDragOver={(event) => {
                   if (accepts) {
@@ -293,7 +296,7 @@ function BoardPage() {
         </div>
       )}
 
-      {pending && (
+      {pending !== null && (
         <ActionDialog
           action={pending.action}
           number={pending.request.number}

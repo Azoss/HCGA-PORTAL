@@ -87,7 +87,7 @@ function SettingsPage() {
     <div className="page page-narrow">
       <div className="page-head">
         <h1>Settings</h1>
-        {newLabel && (
+        {newLabel !== null && (
           <Button icon={<Plus size={16} />} onClick={() => setEditing("new")}>
             {newLabel}
           </Button>
@@ -128,7 +128,9 @@ function SettingsPage() {
             <SettingRow
               badges={
                 <>
-                  {item.disruption && <Badge tone="warning">Disruption</Badge>}
+                  {item.disruption !== "" && (
+                    <Badge tone="warning">Disruption</Badge>
+                  )}
                   {!item.visible && <Badge>Hidden</Badge>}
                   {!(item.unit || item.url) && (
                     <Badge tone="warning">Link not set</Badge>

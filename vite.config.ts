@@ -5,7 +5,10 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    cloudflare({
+      persistState: { path: process.env.PORTAL_STATE ?? ".wrangler/state" },
+      viteEnvironment: { name: "ssr" },
+    }),
     tanstackStart(),
     viteReact(),
   ],

@@ -44,7 +44,7 @@ function ServiceTile({ service }: { service: Service }) {
         )}
       </span>
       <span className="tile-text">{service.description}</span>
-      {service.disruption && (
+      {service.disruption !== "" && (
         <span className="tile-alert">{service.disruption}</span>
       )}
       {!(service.unit || service.url) && <Badge>Link not set</Badge>}

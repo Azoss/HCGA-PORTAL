@@ -10,7 +10,7 @@ import {
 } from "@/server/requests.server";
 import { portalAccess, staffAccess } from "./middleware";
 
-const number = z.string().regex(/^(HC|GA)-\d{5,}$/u);
+const number = z.string().regex(/^(?:HC|GA)-\d{5,}$/u);
 
 export const getOwnRequests = createServerFn({ method: "GET" })
   .middleware([portalAccess])

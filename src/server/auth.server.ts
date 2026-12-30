@@ -125,6 +125,12 @@ export async function changePin(
   currentPin: string,
   newPin: string
 ) {
+  if (newPin === currentPin) {
+    throw new UserError("Choose a PIN that differs from your current one.");
+  }
+  if (new Set(newPin).size === 1 || "01234567890 9876543210".includes(newPin)) {
+    throw new UserError("That PIN is too easy to guess. Choose another one.");
+  }
   // A signed-in phone left unattended must not allow unlimited PIN guesses.
   const now = Date.now();
   const row = await env.DB.prepare(
@@ -147,12 +153,6 @@ export async function changePin(
   }
   if (!(await verifyPin(currentPin, row.pin_hash, env.PIN_PEPPER))) {
     throw new UserError("Your current PIN is not correct.");
-  }
-  if (newPin === currentPin) {
-    throw new UserError("Choose a PIN that differs from your current one.");
-  }
-  if (/^(\d)\1+$/u.test(newPin) || "01234567890 9876543210".includes(newPin)) {
-    throw new UserError("That PIN is too easy to guess. Choose another one.");
   }
   await env.DB.batch([
     env.DB.prepare(

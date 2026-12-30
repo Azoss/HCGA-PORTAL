@@ -13,5 +13,17 @@
       "!worker-configuration.d.ts",
       "!public"
     ]
-  }
+  },
+  "overrides": [
+    {
+      // The rule compares unrelated elements that only share a tag name.
+      "includes": ["src/styles.css"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    },
+    {
+      // People in a test act one step at a time.
+      "includes": ["e2e/**"],
+      "linter": { "rules": { "performance": { "noAwaitInLoops": "off" } } }
+    }
+  ]
 }

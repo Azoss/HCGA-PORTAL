@@ -82,7 +82,9 @@ function RequestPage() {
                   >
                     <img
                       alt={`Attachment ${index + 1}`}
+                      height={96}
                       src={`/photos/${id}`}
+                      width={96}
                     />
                   </a>
                 ))}
@@ -117,10 +119,16 @@ function RequestPage() {
               {events.map((event) => (
                 <li key={event.id}>
                   <p>
-                    {event.actorName && <strong>{event.actorName} </strong>}
-                    {EVENT_TEXT[event.action] ?? event.action}
+                    {event.actorName ? (
+                      <strong>{event.actorName} </strong>
+                    ) : null}
+                    {event.picName
+                      ? `assigned ${event.picName}`
+                      : (EVENT_TEXT[event.action] ?? event.action)}
                   </p>
-                  {event.note && <p className="prose note">{event.note}</p>}
+                  {event.note ? (
+                    <p className="prose note">{event.note}</p>
+                  ) : null}
                   <p className="meta">
                     {formatDateTime(event.createdAt)}
                     {event.fromStatus !== event.toStatus &&
@@ -139,10 +147,10 @@ function RequestPage() {
               <br />
               <span className="meta">
                 {request.requesterDepartment}
-                {request.requesterPhone && ` · ${request.requesterPhone}`}
+                {request.requesterPhone ? ` · ${request.requesterPhone}` : null}
               </span>
             </dd>
-            {request.location && (
+            {request.location !== "" && (
               <>
                 <dt>Location</dt>
                 <dd>{request.location}</dd>
@@ -154,7 +162,7 @@ function RequestPage() {
             <dd>{formatDateTime(request.createdAt)}</dd>
             <dt>Target</dt>
             <dd>{formatDateTime(request.dueAt)}</dd>
-            {request.rating && (
+            {request.rating !== null && (
               <>
                 <dt>Satisfaction</dt>
                 <dd>
@@ -165,7 +173,7 @@ function RequestPage() {
           </dl>
         </aside>
       </div>
-      {action && (
+      {action !== null && (
         <ActionDialog
           action={action}
           number={request.number}

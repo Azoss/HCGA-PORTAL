@@ -57,7 +57,7 @@ function ChangePinPage() {
       </div>
       <form className="auth-form" method="post" onSubmit={onSubmit}>
         <h1>{viewer.mustChangePin ? "Choose your own PIN" : "Change PIN"}</h1>
-        {viewer.mustChangePin && (
+        {viewer.mustChangePin === true && (
           <p>Replace the temporary PIN from HCGA before you continue.</p>
         )}
         {FIELDS.map((field) => (

@@ -437,7 +437,7 @@ export function AccountDialog({
         size="lg"
         value={form.role}
       />
-      {staff &&
+      {staff === true &&
         UNIT_OPTIONS.map(({ label, value }) => (
           <Switch
             checked={form.units.includes(value)}

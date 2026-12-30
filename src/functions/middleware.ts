@@ -12,12 +12,14 @@ const safeErrors = createMiddleware({ type: "function" }).server(
       return await next();
     } catch (error) {
       if (error instanceof ZodError) {
+        // biome-ignore lint/style/useErrorCause: a cause could reach the browser
         throw new UserError(
           error.issues[0]?.message ?? "Check the form and try again."
         );
       }
       if (error instanceof Error && !(error instanceof UserError)) {
         console.error(error);
+        // biome-ignore lint/style/useErrorCause: a cause could reach the browser
         throw new UserError("Something went wrong. Please try again.");
       }
       throw error;

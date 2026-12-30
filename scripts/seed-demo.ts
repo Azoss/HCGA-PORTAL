@@ -2,6 +2,7 @@
  * Writes seed/local.sql with made-up people and requests for local work and tests.
  * Never apply it to a database that holds real employees: the PINs are public.
  */
+import { write } from "bun";
 import { hashPin } from "../src/server/pin";
 
 const pepper = process.env.PIN_PEPPER;
@@ -152,7 +153,7 @@ SELECT ${index + 1}, 'demo-${index + 1}', '${unit}', id, ${requester}, ${pic}, '
 INSERT INTO request_events (request_id, actor_id, action, to_status, created_at) VALUES (${index + 1}, ${requester}, 'submit', 'new', ${sent});`;
     }
   ),
-  "INSERT INTO request_events (request_id, actor_id, action, from_status, to_status, note, created_at) VALUES " +
+  "INSERT INTO request_events (request_id, actor_id, action, from_status, to_status, note, created_at, pic_id) VALUES " +
     [
       row(
         3,
@@ -161,10 +162,11 @@ INSERT INTO request_events (request_id, actor_id, action, to_status, created_at)
         "new",
         "in_progress",
         "Please check it before Monday's meeting.",
-        now - 3 * DAY
+        now - 3 * DAY,
+        4
       ),
-      row(4, 5, "assign", "new", "in_progress", "", now - DAY),
-      row(5, 5, "assign", "new", "in_progress", "", now - 2 * DAY),
+      row(4, 5, "assign", "new", "in_progress", "", now - DAY, 3),
+      row(5, 5, "assign", "new", "in_progress", "", now - 2 * DAY, 3),
       row(
         5,
         3,
@@ -172,9 +174,10 @@ INSERT INTO request_events (request_id, actor_id, action, to_status, created_at)
         "in_progress",
         "waiting_info",
         "Please send the name and phone number of your emergency contact.",
-        now - DAY
+        now - DAY,
+        null
       ),
-      row(6, 4, "start", "new", "in_progress", "", now - DAY),
+      row(6, 4, "start", "new", "in_progress", "", now - DAY, null),
       row(
         6,
         4,
@@ -182,7 +185,8 @@ INSERT INTO request_events (request_id, actor_id, action, to_status, created_at)
         "in_progress",
         "resolved",
         "Cleaned and dried this morning.",
-        now
+        now,
+        null
       ),
     ].join(", ") +
     ";",
@@ -195,5 +199,5 @@ INSERT INTO request_events (request_id, actor_id, action, to_status, created_at)
   `INSERT INTO announcements (title, body, starts_at, ends_at) VALUES ${row("Water supply maintenance", "Water in Mess A is off on Saturday from 09:00 to 12:00. Please store water the night before.", now - DAY, now + 7 * DAY)};`,
 ].join("\n");
 
-await Bun.write("seed/local.sql", `${sql}\n`);
+await write("seed/local.sql", `${sql}\n`);
 console.log(`Demo accounts use PIN ${DEMO_PIN}.`);

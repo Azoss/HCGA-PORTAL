@@ -8,5 +8,6 @@ dist/
 seed/local.sql
 e2e/output/
 
-# Satoshi may not be redistributed in a public repository. See README.
+# Downloaded at build time: the licence does not allow Satoshi in a public repository.
 public/fonts/
+.production.vars

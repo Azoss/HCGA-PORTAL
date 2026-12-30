@@ -51,7 +51,12 @@ function PhotoPicker({
       <div className="photos">
         {previews.map((url, index) => (
           <div className="photo" key={url}>
-            <img alt={`Attachment ${index + 1}`} src={url} />
+            <img
+              alt={`Attachment ${index + 1}`}
+              height={96}
+              src={url}
+              width={96}
+            />
             <button
               aria-label={`Remove photo ${index + 1}`}
               onClick={() =>
@@ -198,7 +203,7 @@ function NewRequestPage() {
         <p className="identity">
           Sent as <strong>{viewer.name}</strong> · {viewer.nrp} ·{" "}
           {viewer.department}
-          {viewer.phone && ` · ${viewer.phone}`}
+          {viewer.phone ? ` · ${viewer.phone}` : null}
         </p>
         <FormError message={error} />
         <Button loading={busy} size="lg" type="submit">

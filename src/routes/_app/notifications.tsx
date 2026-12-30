@@ -34,7 +34,8 @@ function NotificationsPage() {
           {notifications.map((item) => (
             <li key={item.id}>
               <Link
-                className={`notification${item.readAt ? "" : "unread"}`}
+                className="notification"
+                data-unread={!item.readAt}
                 params={{ number: item.number }}
                 to="/requests/$number"
               >

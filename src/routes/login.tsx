@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
 import { getViewer, signInFn } from "@/functions/auth";
 
+const PORTAL_PATH = /^\/[a-zA-Z]/u;
+
 export const Route = createFileRoute("/login")({
   beforeLoad: async () => {
     if (await getViewer()) {
@@ -16,7 +18,7 @@ export const Route = createFileRoute("/login")({
   validateSearch: (search: Record<string, unknown>): { next?: string } => {
     // Only paths inside the portal, so a crafted link can't send people elsewhere.
     const next = String(search.next ?? "");
-    return /^\/[a-zA-Z]/u.test(next) ? { next } : {};
+    return PORTAL_PATH.test(next) ? { next } : {};
   },
 });
 

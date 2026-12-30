@@ -97,8 +97,8 @@ export async function getRequestDetail(viewer: Viewer, number: string) {
   const [events, photos, pics] = await Promise.all([
     env.DB.prepare(
       `SELECT e.id, e.action, e.from_status AS fromStatus, e.to_status AS toStatus, e.note,
-         e.created_at AS createdAt, a.name AS actorName
-       FROM request_events e LEFT JOIN accounts a ON a.id = e.actor_id
+         e.created_at AS createdAt, a.name AS actorName, p.name AS picName
+       FROM request_events e LEFT JOIN accounts a ON a.id = e.actor_id LEFT JOIN accounts p ON p.id = e.pic_id
        WHERE e.request_id = ? ORDER BY e.id`
     )
       .bind(request.id)
@@ -109,6 +109,7 @@ export async function getRequestDetail(viewer: Viewer, number: string) {
         fromStatus: Status | null;
         id: number;
         note: string;
+        picName: string | null;
         toStatus: Status;
       }>(),
     env.DB.prepare("SELECT id FROM photos WHERE request_id = ?")
@@ -389,9 +390,18 @@ export async function performAction(
       request.picId
     ),
     env.DB.prepare(
-      `INSERT INTO request_events (request_id, actor_id, action, from_status, to_status, note, created_at)
-       SELECT ?, ?, ?, ?, ?, ?, ? WHERE changes() > 0`
-    ).bind(request.id, viewer.id, action, request.status, status, note, now),
+      `INSERT INTO request_events (request_id, actor_id, action, from_status, to_status, note, created_at, pic_id)
+       SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE changes() > 0`
+    ).bind(
+      request.id,
+      viewer.id,
+      action,
+      request.status,
+      status,
+      note,
+      now,
+      action === "assign" ? picId : null
+    ),
     env.DB.prepare(
       `INSERT INTO notifications (account_id, request_id, kind, created_at)
        SELECT value ->> 'id', ?1, value ->> 'kind', ?2 FROM json_each(?3) WHERE changes() > 0`

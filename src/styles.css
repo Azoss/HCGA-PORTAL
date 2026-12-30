@@ -487,7 +487,7 @@ a.tile:hover {
 .notification .meta {
   flex: none;
 }
-.notification.unread {
+.notification[data-unread="true"] {
   background: var(--accent-soft);
 }
 .announcement {
@@ -683,7 +683,7 @@ a.tile:hover {
 }
 .board {
   display: grid;
-  grid-auto-columns: minmax(270px, 1fr);
+  grid-auto-columns: minmax(200px, 1fr);
   grid-auto-flow: column;
   gap: 12px;
   align-items: start;
@@ -699,7 +699,7 @@ a.tile:hover {
   border: 1.5px solid transparent;
   border-radius: var(--radius);
 }
-.board-column.accepts {
+.board-column[data-accepts="true"] {
   background: var(--accent-soft);
   border-color: var(--primary);
 }
@@ -723,7 +723,7 @@ a.tile:hover {
 .board-card:hover {
   border-color: #7ea6f4;
 }
-.board-card.is-overdue {
+.board-card[data-overdue="true"] {
   border-color: #eba4a4;
 }
 .board-card-top,
@@ -844,6 +844,32 @@ tbody tr {
   }
   .request-columns aside {
     align-self: start;
+  }
+}
+
+/* affectUI tops out at 36 to 40px on touch screens. Gloves and small phones need 44px. */
+@media (pointer: coarse) {
+  .ui-buttonc.ui-buttonc[data-size],
+  .ui-tfc.ui-tfc[data-size],
+  .ui-selc.ui-selc[data-size] {
+    --h: 44px;
+  }
+  .ui-buttonc.ui-buttonc[data-size] {
+    --fs: 15px;
+  }
+  .ui-selc__option.ui-selc__option {
+    min-height: 44px;
+  }
+  .ui-rtgc.ui-rtgc[data-size="lg"] {
+    --pad: 8px;
+    --b: 44px;
+  }
+  .photo button {
+    width: 44px;
+    height: 44px;
+  }
+  .button-link {
+    height: 44px;
   }
 }
 

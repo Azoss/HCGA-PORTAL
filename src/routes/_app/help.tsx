@@ -65,10 +65,10 @@ function HelpPage() {
                 <br />
                 {service.contactName || "Contact not set yet"}
               </span>
-              {service.contactPhone && (
+              {service.contactPhone !== "" && (
                 <a
                   className="text-link"
-                  href={`tel:${service.contactPhone.replace(/[^\d+]/g, "")}`}
+                  href={`tel:${service.contactPhone.replace(/[^\d+]/gu, "")}`}
                 >
                   {service.contactPhone}
                 </a>
