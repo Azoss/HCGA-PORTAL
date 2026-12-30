@@ -35,18 +35,24 @@ The first build downloads the Satoshi font from Fontshare, because its licence d
 
 Use made-up employees only until the portal runs in the company's Cloudflare account with IT approval. R2 must be turned on in the Cloudflare dashboard first.
 
-1. Sign in: `bunx wrangler login`
-2. Create the database: `bunx wrangler d1 create hcga-portal`. Add the `database_id` it prints to the entry in `wrangler.jsonc`.
-3. Create the photo storage: `bunx wrangler r2 bucket create hcga-portal-photos`
-4. Create the production secret: `echo "PIN_PEPPER=$(openssl rand -hex 32)" > .production.vars`. Git ignores this file. Keep a copy in a password manager, because without it every PIN stops working.
-5. Create the tables: `bun run db:remote`
-6. Deploy: `bun run deploy --secrets-file .production.vars`. It prints the portal's address.
-7. Create the first administrator, with your own NRP and name:
-   `bun --env-file=.production.vars scripts/create-admin.ts 90001 "Full Name" > admin.sql`
-   This shows a temporary PIN. Then run `bunx wrangler d1 execute DB --remote --file admin.sql` and delete `admin.sql`.
-8. Sign in, choose a new PIN, then add accounts, default PICs and system links in Settings.
+### From your computer
 
-For later releases, run `bun run db:remote` and then `bun run deploy`.
+1. Sign in: `bunx wrangler login`
+2. Create the production secret: `echo "PIN_PEPPER=$(openssl rand -hex 32)" > .production.vars`. Git ignores this file. Keep a copy in a password manager, because without it every PIN stops working.
+3. Release: `bun --env-file=.production.vars run release`
+
+The last command creates the database and photo storage, creates the tables, deploys, and prints the portal's address. On an empty database it also creates the administrator with NRP `90001` and prints a temporary PIN. Set `FIRST_ADMIN_NRP` in `.production.vars` to use another NRP. Sign in and change the PIN straight away, then add accounts, default PICs and system links in Settings.
+
+For later releases, run `bun run release`.
+
+### From the Cloudflare dashboard
+
+1. In Workers & Pages, create an application from this GitHub repository and name it `hcga-portal`.
+2. Set the build command to `bun run build` and the deploy command to `bun scripts/release.ts`.
+3. Add a build secret named `PIN_PEPPER` with a long random value, and keep a copy in a password manager.
+4. The build's API token can't change databases by default. Under My Profile, API Tokens, add the account permission D1, Edit, to that token, then retry the build.
+
+The temporary administrator PIN appears in the build log. Every later push to `main` releases a new version.
 
 ## Before real use
 

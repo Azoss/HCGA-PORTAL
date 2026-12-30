@@ -16,6 +16,7 @@
     "dev": "vite dev --port 3000",
     "fix": "ultracite fix",
     "preview": "vite preview --port 3000",
+    "release": "bun run build && bun scripts/release.ts",
     "test:e2e": "bun run build && bun --env-file=.dev.vars test ./e2e --timeout 90000",
     "typecheck": "tsc --noEmit"
   },
